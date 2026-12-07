@@ -14,7 +14,6 @@ use Psr\SimpleCache\CacheInterface;
 
 interface CacheHandlerInterface extends CacheInterface
 {
-
     /**
      * 自增缓存（针对数值缓存）
      * @param string $name 缓存变量名
@@ -49,7 +48,11 @@ interface CacheHandlerInterface extends CacheInterface
      * @return mixed
      * @author cdyun(121625706@qq.com)
      */
-    public function remember(string $name, mixed $value, DateInterval|DateTimeInterface|int $expire = null): mixed;
+    public function remember(
+        string $name,
+        mixed $value,
+        DateInterval|DateTimeInterface|null|int $expire = null,
+    ): mixed;
 
     /**
      * 缓存标签
@@ -66,5 +69,4 @@ interface CacheHandlerInterface extends CacheInterface
      * @author cdyun(121625706@qq.com)
      */
     public function clearTag(array $keys): void;
-
 }

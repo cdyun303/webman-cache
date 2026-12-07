@@ -4,7 +4,7 @@
  * @author cdyun(121625706@qq.com)
  * @date 2025/9/23 22:37
  */
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace Cdyun\WebmanCache\core;
 use DateInterval;
@@ -20,11 +20,10 @@ use think\helper\Arr;
  */
 class CacheManager extends Manager implements CacheInterface
 {
-
     /**
      * @var string|null
      */
-    protected ?string $namespace = '\\Cdyun\\WebmanCache\\driver\\';
+    protected ?string $namespace = "\\Cdyun\\WebmanCache\\driver\\";
 
     /**
      * @return string|null
@@ -33,7 +32,7 @@ class CacheManager extends Manager implements CacheInterface
      */
     public function getDefaultDriver(): ?string
     {
-        return $this->getConfig('default');
+        return $this->getConfig("default");
     }
 
     /**
@@ -44,12 +43,14 @@ class CacheManager extends Manager implements CacheInterface
      * @author cdyun(121625706@qq.com)
      * @desc 获取缓存配置
      */
-    public function getConfig(string $name = null, mixed $default = null): mixed
-    {
+    public function getConfig(
+        ?string $name = null,
+        mixed $default = null,
+    ): mixed {
         if (!is_null($name)) {
-            return config('plugin.cdyun.webman-cache.cache.' . $name, $default);
+            return config("plugin.cdyun.webman-cache.cache." . $name, $default);
         }
-        return config('plugin.cdyun.webman-cache.cache');
+        return config("plugin.cdyun.webman-cache.cache");
     }
 
     /**
@@ -60,8 +61,11 @@ class CacheManager extends Manager implements CacheInterface
      * @author cdyun(121625706@qq.com)
      * @desc 获取驱动配置
      */
-    public function getStoreConfig(string $store, string $name = '', mixed $default = null): mixed
-    {
+    public function getStoreConfig(
+        string $store,
+        string $name = "",
+        mixed $default = null,
+    ): mixed {
         if ($config = $this->getConfig("stores.{$store}")) {
             return $name ? Arr::get($config, $name, $default) : $config;
         }
@@ -76,7 +80,7 @@ class CacheManager extends Manager implements CacheInterface
      */
     protected function resolveType(string $name): mixed
     {
-        return $this->getStoreConfig($name, 'type', 'file');
+        return $this->getStoreConfig($name, "type", "file");
     }
 
     /**
@@ -97,7 +101,7 @@ class CacheManager extends Manager implements CacheInterface
      * @author cdyun(121625706@qq.com)
      * @desc 连接或者切换缓存
      */
-    public function store(string $name = ''): Driver
+    public function store(string $name = ""): Driver
     {
         return $this->driver($name);
     }
@@ -138,8 +142,11 @@ class CacheManager extends Manager implements CacheInterface
      * @author cdyun(121625706@qq.com)
      * @desc 写入缓存
      */
-    public function set(string $key, mixed $value, DateInterval|DateTimeInterface|int $ttl = null): bool
-    {
+    public function set(
+        string $key,
+        mixed $value,
+        DateInterval|DateTimeInterface|null|int $ttl = null,
+    ): bool {
         return $this->store()->set($key, $value, $ttl);
     }
 
@@ -179,8 +186,10 @@ class CacheManager extends Manager implements CacheInterface
      * @author cdyun(121625706@qq.com)
      * @desc 写入缓存
      */
-    public function setMultiple(iterable $values, DateInterval|int $ttl = null): bool
-    {
+    public function setMultiple(
+        iterable $values,
+        DateInterval|null|int $ttl = null,
+    ): bool {
         return $this->store()->setMultiple($values, $ttl);
     }
 

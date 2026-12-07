@@ -132,7 +132,7 @@ abstract class Driver implements CacheHandlerInterface
      * @throws Throwable
      * @author cdyun(121625706@qq.com)
      */
-    public function remember(string $name, mixed $value, DateInterval|DateTimeInterface|int $expire = null): mixed
+    public function remember(string $name, mixed $value, DateInterval|DateTimeInterface|null|int $expire = null): mixed
     {
         if ($this->has($name)) {
             if (($hit = $this->get($name)) !== null) {
@@ -276,7 +276,7 @@ abstract class Driver implements CacheHandlerInterface
      * @return bool
      * @author cdyun(121625706@qq.com)
      */
-    public function setMultiple(iterable $values, DateInterval|DateTimeInterface|int $ttl = null): bool
+    public function setMultiple(iterable $values, DateInterval|DateTimeInterface|null|int $ttl = null): bool
     {
         foreach ($values as $key => $val) {
             $result = $this->set($key, $val, $ttl);

@@ -4,7 +4,7 @@
  * @author cdyun(121625706@qq.com)
  * @date 2025/9/23 23:10
  */
-declare (strict_types=1);
+declare(strict_types=1);
 
 namespace Cdyun\WebmanCache\core;
 
@@ -23,9 +23,10 @@ class TagSet
      * @param Driver $handler 缓存对象
      * @author cdyun(121625706@qq.com)
      */
-    public function __construct(protected array $tag, protected Driver $handler)
-    {
-    }
+    public function __construct(
+        protected array $tag,
+        protected Driver $handler,
+    ) {}
 
     /**
      * 写入缓存
@@ -35,8 +36,10 @@ class TagSet
      * @return bool
      * @author cdyun(121625706@qq.com)
      */
-    public function setMultiple(iterable $values, DateInterval|DateTimeInterface|int $ttl = null): bool
-    {
+    public function setMultiple(
+        iterable $values,
+        DateInterval|DateTimeInterface|null|int $ttl = null,
+    ): bool {
         foreach ($values as $key => $val) {
             $result = $this->set($key, $val, $ttl);
 
@@ -57,8 +60,11 @@ class TagSet
      * @return bool
      * @author cdyun(121625706@qq.com)
      */
-    public function set(string $name, mixed $value, DateInterval|DateTimeInterface|int $expire = null): bool
-    {
+    public function set(
+        string $name,
+        mixed $value,
+        DateInterval|DateTimeInterface|int $expire = null,
+    ): bool {
         $this->handler->set($name, $value, $expire);
 
         $this->append($name);
@@ -121,5 +127,4 @@ class TagSet
 
         return true;
     }
-
 }

@@ -115,7 +115,7 @@ class Redis extends Driver
      * @throws RedisException
      * @author cdyun(121625706@qq.com)
      */
-    public function set(string $name, mixed $value, DateInterval|DateTimeInterface|int $expire = null): bool
+    public function set(string $name, mixed $value, DateInterval|DateTimeInterface|null|int $expire = null): bool
     {
         if (is_null($expire)) {
             $expire = $this->options['expire'];
