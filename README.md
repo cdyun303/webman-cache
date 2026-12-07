@@ -1,4 +1,4 @@
-PHP开发常用的方法集合
+Webman plugin WebmanCache
 =====
 基于Think-Cache 的封装，增加了协程和连接池支持，同时支持webman非协程环境。 本缓存只支持redis和文件驱动。
 
